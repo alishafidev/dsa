@@ -25,7 +25,7 @@ namespace TwoSum
                 if (seen.TryGetValue(need, out int j)) return new[] { j, i }; // partner appeared earlier
                 seen[nums[i]] = i; // store after the check so an element never pairs with itself
             }
-            return new int[0];
+            return new int[] { };
         }
 
         // Brute Force
@@ -45,7 +45,7 @@ namespace TwoSum
             return new int[] { };
         }
 
-        // Sorted input (1-indexed answer): two pointers, O(1) extra space.
+        // Sorted input (0-indexed answer, like the function above): two pointers, O(1) extra space.
         static int[] TwoSumSorted(int[] nums, int target)
         {
             int lo = 0, hi = nums.Length - 1;
@@ -56,8 +56,9 @@ namespace TwoSum
                 if (s < target) lo++; // need a bigger sum
                 else hi--;            // need a smaller sum
             }
-            return new int[0];
+            return new int[] { };
         }
+
         static string Fmt(int[] a) => "[" + string.Join(", ", a) + "]";
     }
 }
