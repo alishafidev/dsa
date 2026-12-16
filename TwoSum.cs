@@ -9,13 +9,13 @@ namespace TwoSum
     {
         static void Main()
         {
-            Console.WriteLine(Fmt(TwoSum(new[] { 2, 7, 11, 15 }, 9)));
+            Console.WriteLine(Fmt(TwoSumHashMap(new[] { 2, 7, 11, 15 }, 9)));
             Console.WriteLine(Fmt(TwoSumBruteForce(new[] { 2, 7, 11, 15 }, 9)));
             Console.WriteLine(Fmt(TwoSumSorted(new[] { 2, 7, 11, 15 }, 9)));
         }
 
         // Unsorted input: one pass with a dictionary value -> index.
-        public static int[] TwoSum(int[] nums, int target)
+        public static int[] TwoSumHashMap(int[] nums, int target)
         {
             var map = new Dictionary<int, int>(); // value we have already passed -> its index
 
