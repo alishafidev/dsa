@@ -17,14 +17,18 @@ namespace TwoSum
         // Unsorted input: one pass with a dictionary value -> index.
         public static int[] TwoSum(int[] nums, int target)
         {
+            var map = new Dictionary<int, int>(); // value we have already passed -> its index
 
-            var seen = new Dictionary<int, int>(); // value we have already passed -> its index
             for (int i = 0; i < nums.Length; i++)
             {
-                int need = target - nums[i];
-                if (seen.TryGetValue(need, out int j)) return new[] { j, i }; // partner appeared earlier
-                seen[nums[i]] = i; // store after the check so an element never pairs with itself
+                int complement = target - nums[i];
+                if (map.ContainsKey(complement))
+                {
+                    return new int[] { map[complement], i };
+                }
+                map[nums[i]] = i;
             }
+            // Return an empty array if no solution is found
             return new int[] { };
         }
 
