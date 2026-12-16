@@ -9,9 +9,11 @@ namespace TwoSum
     {
         static void Main()
         {
-            Console.WriteLine(Fmt(TwoSumHashMap(new[] { 2, 7, 11, 15 }, 9)));
-            Console.WriteLine(Fmt(TwoSumBruteForce(new[] { 2, 7, 11, 15 }, 9)));
-            Console.WriteLine(Fmt(TwoSumSorted(new[] { 2, 7, 11, 15 }, 9)));
+            int[] input = { 2, 7, 11, 15 };
+            int target = 9;
+            Console.WriteLine(Fmt(TwoSumHashMap(input, target)));
+            Console.WriteLine(Fmt(TwoSumBruteForce(input, target)));
+            Console.WriteLine(Fmt(TwoSumSorted(input, target)));
         }
 
         // Unsorted input: one pass with a dictionary value -> index.
